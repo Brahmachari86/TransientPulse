@@ -1,0 +1,532 @@
+/* ==============================
+   TRANSITPULSE - MAIN APP DESIGN
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #263445;
+}
+
+.app-layout {
+    min-height: 100vh;
+}
+
+/* NAVBAR */
+
+.app-navbar {
+    height: 65px;
+    background: linear-gradient(120deg, #123c69, #176b9a);
+    position: sticky;
+    top: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    padding: 0 25px;
+}
+
+.app-navbar .navbar-brand {
+    color: white;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.menu-button {
+    color: white;
+    border: 1px solid rgba(255,255,255,0.6);
+    font-size: 22px;
+    padding: 3px 12px;
+    margin-right: 15px;
+}
+
+.menu-button:hover {
+    background: white;
+    color: #123c69;
+}
+
+.welcome-text {
+    color: white;
+    margin-right: 18px;
+}
+
+.logout-button {
+    font-weight: 600;
+    border-radius: 7px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    top: 65px;
+    left: 0;
+    width: 265px;
+    height: calc(100vh - 65px);
+    background: #ffffff;
+    z-index: 1200;
+    transform: translateX(-100%);
+    transition: transform 0.28s ease;
+    box-shadow: 5px 0 20px rgba(0,0,0,0.10);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+}
+
+.sidebar.open {
+    transform: translateX(0);
+}
+
+.sidebar-heading {
+    padding: 25px 18px;
+    text-align: center;
+    background: #f7faff;
+    border-bottom: 1px solid #e8edf4;
+}
+
+.sidebar-heading h5 {
+    margin: 0;
+    color: #123c69;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* SIDEBAR MENU */
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding: 18px 13px;
+    gap: 7px;
+}
+
+.sidebar-link {
+    display: flex !important;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+    margin: 0;
+    text-decoration: none !important;
+    color: #475569;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 9px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-link:hover {
+    background: #edf4fc;
+    color: #123c69;
+}
+
+.sidebar-link.active {
+    background: #123c69;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.sidebar-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 35px;
+    min-width: 35px;
+    margin-right: 8px;
+    font-size: 19px;
+}
+
+/* SIDEBAR OVERLAY */
+
+.sidebar-overlay {
+    position: fixed;
+    inset: 65px 0 0;
+    background: rgba(15, 23, 42, 0.35);
+    z-index: 1150;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease;
+}
+
+.sidebar-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    min-height: calc(100vh - 65px);
+    width: 100%;
+    padding: 28px;
+}
+
+/* COMMON CARDS */
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+}
+
+.card-header {
+    font-weight: 600;
+}
+
+/* BUTTONS */
+
+.btn {
+    border-radius: 7px;
+}
+
+/* TABLES */
+
+.table {
+    vertical-align: middle;
+}
+
+.table thead th {
+    background: #edf3fa;
+    color: #123c69;
+    white-space: nowrap;
+}
+
+.table-responsive {
+    border-radius: 9px;
+}
+
+/* FORMS */
+
+.form-control,
+.form-select {
+    border-radius: 7px;
+    padding: 9px 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #1d70a2;
+    box-shadow: 0 0 0 0.2rem rgba(29,112,162,0.15);
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .app-navbar {
+        padding: 0 12px;
+    }
+
+    .app-navbar .navbar-brand {
+        font-size: 18px;
+    }
+
+    .welcome-text {
+        display: none;
+    }
+
+    .sidebar {
+        width: 270px;
+    }
+
+    .main-content {
+        padding: 16px 12px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .app-navbar .navbar-brand {
+        font-size: 16px;
+    }
+
+    .logout-button {
+        font-size: 12px;
+    }
+}
+/* ==============================
+   TRANSITPULSE DASHBOARD
+============================== */
+
+.dashboard-page {
+    animation: dashboardFade 0.5s ease-in-out;
+}
+
+@keyframes dashboardFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Dashboard Header */
+
+.dashboard-header {
+    padding: 25px;
+    background: linear-gradient(120deg, #e8f1ff, #f4f8ff);
+    border-radius: 15px;
+    border-left: 5px solid #0d6efd;
+}
+
+/* Statistics Cards */
+
+.dashboard-stat-card {
+    border: none;
+    border-radius: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.dashboard-stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.dashboard-stat-card .card-body {
+    padding: 25px;
+}
+
+.stat-icon {
+    font-size: 42px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.stat-primary {
+    border-top: 4px solid #0d6efd;
+}
+
+.stat-success {
+    border-top: 4px solid #198754;
+}
+
+.stat-info {
+    border-top: 4px solid #0dcaf0;
+}
+
+.stat-danger {
+    border-top: 4px solid #dc3545;
+}
+
+/* Dashboard Sections */
+
+.dashboard-section {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.dashboard-title {
+    padding: 18px 22px;
+    background: #eaf2ff;
+    border-bottom: 1px solid #dee7f5;
+}
+
+.dashboard-title h5 {
+    font-weight: 700;
+    color: #17365d;
+}
+
+.prediction-title {
+    background: #e7f8fc;
+}
+
+.report-title {
+    background: #e9f7ef;
+}
+
+/* Route Cards */
+
+.route-overview-card {
+    padding: 20px;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    background: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.route-overview-card:hover {
+    transform: translateY(-4px);
+    border-color: #0d6efd;
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Tables */
+
+.dashboard-table {
+    margin-bottom: 0;
+}
+
+.dashboard-table thead th {
+    background: #f1f5f9;
+    color: #344054;
+    font-size: 13px;
+    text-transform: uppercase;
+    padding: 15px;
+    white-space: nowrap;
+}
+
+.dashboard-table tbody td {
+    padding: 15px;
+    font-size: 14px;
+}
+
+.dashboard-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.dashboard-table tbody tr:hover {
+    background: #f5f9ff;
+}
+
+/* Footer */
+
+.dashboard-footer {
+    margin-top: 25px;
+    border-top: 1px solid #e5eaf0;
+    color: #667085;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+
+    .dashboard-header {
+        padding: 18px;
+    }
+
+    .dashboard-header h2 {
+        font-size: 22px;
+    }
+
+    .dashboard-stat-card .card-body {
+        padding: 18px;
+    }
+
+    .stat-icon {
+        font-size: 32px;
+    }
+
+    .dashboard-table {
+        min-width: 650px;
+    }
+
+}
+/* =================================
+   TRANSITPULSE PREDICTIONS PAGE
+================================= */
+
+.predictions-page {
+    animation: dashboardFade 0.4s ease-in-out;
+}
+
+.prediction-header {
+    padding: 25px;
+    background: linear-gradient(120deg, #e8f1ff, #f4f8ff);
+    border-radius: 15px;
+    border-left: 5px solid #0d6efd;
+}
+
+.prediction-stat-card {
+    border: none;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.prediction-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+}
+
+.prediction-stat-card .card-body {
+    padding: 22px;
+}
+
+.prediction-stat-blue {
+    border-top: 4px solid #0d6efd;
+}
+
+.prediction-stat-warning {
+    border-top: 4px solid #ffc107;
+}
+
+.prediction-stat-danger {
+    border-top: 4px solid #dc3545;
+}
+
+.prediction-stat-success {
+    border-top: 4px solid #198754;
+}
+
+.prediction-icon {
+    font-size: 38px;
+    background: #f1f5f9;
+    padding: 12px;
+    border-radius: 12px;
+    height: fit-content;
+}
+
+.prediction-table-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.prediction-table {
+    margin-bottom: 0;
+}
+
+.prediction-table thead th {
+    background: #f1f5f9;
+    color: #344054;
+    font-size: 13px;
+    text-transform: uppercase;
+    padding: 16px;
+    white-space: nowrap;
+}
+
+.prediction-table tbody td {
+    padding: 16px;
+    font-size: 14px;
+}
+
+.prediction-table tbody tr:hover {
+    background: #f5f9ff;
+}
+
+.prediction-progress {
+    height: 7px;
+    min-width: 75px;
+    margin-bottom: 5px;
+    border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+    .prediction-header {
+        padding: 18px;
+    }
+
+    .prediction-header h2 {
+        font-size: 23px;
+    }
+
+    .prediction-table {
+        min-width: 850px;
+    }
+}
